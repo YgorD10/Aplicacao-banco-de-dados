@@ -1,0 +1,82 @@
+-- ACESSANDO O DB
+USE DB_04017C_YGOR_DANTAS;
+
+-- CRIANDO TABELA FORNECEDOR
+CREATE TABLE TB_FORNECEDOR (
+    id_fornecedor INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    telefone VARCHAR(20)
+);
+
+-- CRIANDO TABELA PRODUTO
+CREATE TABLE TB_PRODUTO (
+    id_produto INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    preco DECIMAL(8,2) NOT NULL
+);
+
+-- CRIANDO TABELA VENDA
+CREATE TABLE TB_VENDA (
+    id_venda INT AUTO_INCREMENT PRIMARY KEY,
+    id_produto INT NOT NULL,
+    quantidade INT NOT NULL,
+    data_venda DATE NOT NULL,
+    FOREIGN KEY (id_produto) REFERENCES TB_PRODUTO(id_produto)
+);
+
+-- INSERINDO FORNECEDORES
+INSERT INTO TB_FORNECEDOR (nome, telefone) VALUES
+('Trigo do Sul S.A', '13991234567'),
+('Doces & Cia', '11987654321'),
+('Laticínios Norte', '21976543210');
+
+-- INSERINDO PRODUTOS
+INSERT INTO TB_PRODUTO (nome, preco) VALUES
+('Bolo de Fubá', 28.50),
+('Pão Francês', 0.75),
+('Croissant', 8.90),
+('Bolo de Chocolate', 45.00),
+('Rosca Doce', 15.00);
+
+-- INSERINDO VENDAS
+INSERT INTO TB_VENDA (id_produto, quantidade, data_venda) VALUES
+(1, 10, '2026-01-15'),
+(2, 200, '2026-01-15'),
+(3, 50, '2026-02-01'),
+(4, 5, '2026-02-10'),
+(5, 30, '2026-03-05');
+
+-- CONSULTANDO AS TABELAS
+SELECT * FROM TB_FORNECEDOR;
+SELECT * FROM TB_PRODUTO;
+SELECT * FROM TB_VENDA;
+
+-- SOMATORIA TOTAL DE QUANTIDADE VENDIDAS
+SELECT sum(quantidade) as total FROM TB_VENDA;
+
+-- SOMATORIA TOTAL DE QUANTIDADE VENDIDAS POR PRODUTO
+SELECT id_produto, sum(quantidade) as total FROM TB_VENDA
+GROUP BY id_produto;
+
+-- 3. TOTAL DE VENDAS DO BOLO DE FUBA
+SELECT * FROM TB_VENDA
+WHERE id_produto = (
+    SELECT id_produto FROM TB_PRODUTO
+    WHERE nome = 'Bolo de Fubá'
+);
+
+-- 4. TOTAL DE VENDAS DO BOLO DE CHOCOLATE
+SELECT * FROM TB_VENDA
+WHERE id_produto = (
+    SELECT id_produto FROM TB_PRODUTO
+    WHERE nome = 'Bolo de Chocolate'
+);
+
+
+
+
+
+
+
+
+
